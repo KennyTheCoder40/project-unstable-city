@@ -18,7 +18,12 @@ def main():
    player = PlayerSprite((WIDTH//2, HEIGHT//2), 
                         sprite_path="graphics/player/playerIdle_00.png")
 
-   
+   while True:
+       for event in pygame.event.get():
+            if event.type == pygame.QUIT:
+               pygame.quit()
+               sys.exit()
+            
 
 
 class PlayerSprite():
