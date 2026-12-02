@@ -4,8 +4,15 @@ import sys
 import pygame
 
 
+WIDTH = 640
+HEIGHT = 480
+
+
 def main():
-    print("Welcome to the project! Let's get to work.")
+   pygame.init()
+   clock = pygame.time.Clock()
+   screen = pygame.display.set_mode((WIDTH, HEIGHT))
+   pygame.display.set_caption("Unstable City")
 
 
 class PlayerSprite():
