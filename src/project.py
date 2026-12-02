@@ -44,7 +44,7 @@ class PlayerSprite():
     def __init__(self, pos=(0,0), 
                  sprite_path="graphics/player/playerIdle_00.png"):
         self.pos = pygame.Vector2(pos)
-        self.image = pygame.image.load(sprite_path).convert_alpha
+        self.image = pygame.image.load(sprite_path).convert_alpha()
 
     def draw(self, screen):
         screen.blit(self.image, self.pos)
@@ -56,11 +56,9 @@ class CityBackground():
                  sprite_path="graphics/cityBackground.png"):
         self.pos = pygame.Vector2(pos)
         self.speed = 10.0
-        self.image = pygame.image.load(sprite_path).convert_alpha
+        self.image = pygame.image.load(sprite_path).convert_alpha()
 
     def draw(self, screen):
-        #TypeError: argument 1 must be pygame.surface.Surface
-        #TODO: Remove TypeError
         screen.blit(self.image, self.pos)
 
     def move(self, dir):
