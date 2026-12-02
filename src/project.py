@@ -23,6 +23,15 @@ def main():
             if event.type == pygame.QUIT:
                pygame.quit()
                sys.exit()
+
+            keys = pygame.key.get_pressed()
+            # Based on the pressed keys, character becomes animated
+            # TODO: Implement character animation function
+
+            if keys[pygame.K_LEFT]:
+                city_bg.move(pygame.Vector2(-1, 0))
+            elif keys[pygame.K_RIGHT]:
+                city_bg.move(pygame.Vector2(1, 0))
             
 
 
