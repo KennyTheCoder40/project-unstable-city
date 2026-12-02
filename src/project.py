@@ -19,7 +19,7 @@ def main():
                         sprite_path="graphics/player/playerIdle_00.png")
 
    while True:
-       for event in pygame.event.get():
+        for event in pygame.event.get():
             if event.type == pygame.QUIT:
                pygame.quit()
                sys.exit()
@@ -32,7 +32,11 @@ def main():
                 city_bg.move(pygame.Vector2(-1, 0))
             elif keys[pygame.K_RIGHT]:
                 city_bg.move(pygame.Vector2(1, 0))
-            
+        
+        city_bg.draw(screen)
+        player.draw(screen)
+        pygame.display.flip()
+        clock.tick(60)
 
 
 class PlayerSprite():
