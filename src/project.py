@@ -59,6 +59,8 @@ class CityBackground():
         self.image = pygame.image.load(sprite_path).convert_alpha
 
     def draw(self, screen):
+        #TypeError: argument 1 must be pygame.surface.Surface
+        #TODO: Remove TypeError
         screen.blit(self.image, self.pos)
 
     def move(self, dir):
