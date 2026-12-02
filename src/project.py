@@ -14,6 +14,12 @@ def main():
    screen = pygame.display.set_mode((WIDTH, HEIGHT))
    pygame.display.set_caption("Unstable City")
 
+   city_bg = CityBackground((WIDTH//2, HEIGHT//2))
+   player = PlayerSprite((WIDTH//2, HEIGHT//2), 
+                        sprite_path="graphics/player/playerIdle_00.png")
+
+   
+
 
 class PlayerSprite():
 
