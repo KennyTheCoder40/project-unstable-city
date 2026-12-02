@@ -1,2 +1,9 @@
-# project-unstable-city
-Repository that contains code &amp; files for Unstable City project. README description coming soon! :)
+# UNSTABLE CITY
+
+## Demo
+Demo Video: <URL>
+
+## GitHub Repository
+GitHub Repo: <URL>
+
+## Description
