@@ -30,8 +30,11 @@ def main():
 
             if keys[pygame.K_LEFT]:
                 city_bg.move(pygame.Vector2(-1, 0))
+                animate_player("graphics/player/right")
+            
             elif keys[pygame.K_RIGHT]:
                 city_bg.move(pygame.Vector2(1, 0))
+                animate_player("graphics/player/left")
         
         city_bg.draw(screen)
         player.draw(screen)
@@ -65,11 +68,10 @@ def animate_player(folder_path):
         status = True
 
     while status:
-        for frame in walk_loop:
-            if pygame.KEYUP:
-                status = False
-                break
-        return frame
+        if pygame.KEYUP:
+            status = False
+            break
+        return walk_loop
 
 
 class PlayerSprite():
