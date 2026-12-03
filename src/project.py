@@ -2,7 +2,7 @@ import os
 import sys
 import glob
 import pygame
-import PIL
+from PIL import Image
 
 # My original thought process does not seem to be working. 
 # Let's see what happens when I try to upload GIF files.
@@ -43,7 +43,7 @@ def main():
         clock.tick(60)
 
 
-def make_gif(folder_path, duration):
+def make_gif(folder_path, TPF):
     """Creates a gif from given images in folder path.
     
     This function looks into a folder path and creates a gif file based on
@@ -51,14 +51,23 @@ def make_gif(folder_path, duration):
     path & change based on user input.
     
     :param folder_path: Path to the folder containing the player animation
-    images.
+                        images.
     :type folder_path: str
 
-    :return: None. This function saves gif into graphics/player if one does
-    not already exist.
+    :param: TPF: Time per frame (TPF) of generated gif in milliseconds. This 
+                    determines the gif's duration.
+    :type TPF: int
+
+    :return: None. The function saves gif into folder_path if one does not 
+                already exist.
     :rtype: None.
     """
+    frame_seq = glob.glob(os.path.join(folder_path, "*.png"))
+    frame_seq.sort()
 
+    frames = [Image.open(img) for img in frame_seq]
+    frames[0].save(f"player{folder_path}.gif", save_all=True, 
+                   append_images=frames[1:], duration=TPF, loop=0)
 
 
 class PlayerSprite():
