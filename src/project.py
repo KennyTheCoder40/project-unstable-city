@@ -1,5 +1,6 @@
 import os
 import sys
+import glob
 import pygame
 import PIL
 
@@ -18,8 +19,7 @@ def main():
    pygame.display.set_caption("Unstable City")
 
    city_bg = CityBackground()
-   player = PlayerSprite((WIDTH//3, HEIGHT//2), 
-                        sprite_path="graphics/player/playerIdle_00.png")
+   player = PlayerSprite((WIDTH//3, HEIGHT//2))
 
    while True:
         for event in pygame.event.get():
@@ -33,11 +33,9 @@ def main():
 
             if keys[pygame.K_LEFT]:
                 city_bg.move(pygame.Vector2(-1, 0))
-                #animate_player("graphics/player/right")
             
             elif keys[pygame.K_RIGHT]:
                 city_bg.move(pygame.Vector2(1, 0))
-                #animate_player("graphics/player/left")
         
         city_bg.draw(screen)
         player.draw(screen)
@@ -45,10 +43,28 @@ def main():
         clock.tick(60)
 
 
+def make_gif(folder_path, duration):
+    """Creates a gif from given images in folder path.
+    
+    This function looks into a folder path and creates a gif file based on
+    the images inside. These gifs will be implemented in player's sprite
+    path & change based on user input.
+    
+    :param folder_path: Path to the folder containing the player animation
+    images.
+    :type folder_path: str
+
+    :return: None. This function saves gif into graphics/player if one does
+    not already exist.
+    :rtype: None.
+    """
+
+
+
 class PlayerSprite():
 
     def __init__(self, pos=(0,0), 
-                 sprite_path="graphics/player/playerIdle_00.png"):
+                 sprite_path="graphics/player/playerIdle.png"):
         self.pos = pygame.Vector2(pos)
         self.image = pygame.image.load(sprite_path).convert_alpha()
 
