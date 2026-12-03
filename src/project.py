@@ -2,6 +2,10 @@ import sys
 import pygame
 import gif_pygame
 
+# The background now moves like I want it to, but it still cuts out at ends.
+# Tomorrow, I will see if I can get the background to pass smoothly.
+# Additionally, I want to know a way to flip between images when player walks.
+
 
 WIDTH = 640
 HEIGHT = 480
