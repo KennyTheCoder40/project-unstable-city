@@ -2,6 +2,7 @@ import os
 import sys
 import glob
 import pygame
+import gif_pygame
 from PIL import Image
 
 # The code I implemented also does not give me what I want.
@@ -19,13 +20,7 @@ def main():
    clock = pygame.time.Clock()
    screen = pygame.display.set_mode((WIDTH, HEIGHT))
    pygame.display.set_caption("Unstable City")
-   
-   try:
-       make_gif("Idle", 40)
-   except FileExistsError:
-       pass
-       
-   
+
    city_bg = CityBackground()
    player = PlayerSprite((WIDTH//3, HEIGHT//2), 
                          sprite_path="graphics/player/playerIdle.gif")
@@ -52,42 +47,15 @@ def main():
         clock.tick(60)
 
 
-def make_gif(folder_path, TPF):
-    """Creates a gif from given images in folder path.
-    
-    This function looks into a folder path and creates a gif file based on
-    the images inside. These gifs will be implemented in player's sprite
-    path & change based on user input.
-    
-    :param folder_path: Path to the folder containing the player animation
-                        images.
-    :type folder_path: str
-
-    :param: TPF: Time per frame (TPF) of generated gif in milliseconds. This 
-                    determines the gif's duration.
-    :type TPF: int
-
-    :return: None. The function saves gif into folder_path if one does not 
-                already exist.
-    :rtype: None.
-    """
-    frame_seq = glob.glob(os.path.join(folder_path, "*.png"))
-    frame_seq.sort()
-
-    frames = [Image.open(img) for img in frame_seq]
-    frames[0].save(f"player{folder_path}.gif", save_all=True, 
-                   append_images=frames[1:], duration=TPF, loop=0)
-
-
 class PlayerSprite():
 
     def __init__(self, pos=(0,0), 
                  sprite_path="graphics/player/playerIdle.gif"):
         self.pos = pygame.Vector2(pos)
-        self.image = pygame.image.load(sprite_path).convert_alpha()
+        self.image = gif_pygame.load(sprite_path)
 
     def draw(self, screen):
-        screen.blit(self.image, self.pos)
+        screen.blit(self.image.blit_ready(), self.pos)
 
 
 class CityBackground():
