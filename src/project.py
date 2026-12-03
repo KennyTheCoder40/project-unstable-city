@@ -39,6 +39,24 @@ def main():
         clock.tick(60)
 
 
+def animate_player(folder_path):
+    """
+    Converts folder path into list and cycles through the list.
+    
+    This function takes a given folder path and converts it into a list with
+    the os library. Then, the list is cycled infintely using a while loop. 
+    The loop breaks when the player lifts their key up.
+    
+    :param folder_path: Path to the folder containing the player animation
+    images.
+    :type folder_path: str
+
+    :return: A boolean deciding whether or not the player is animated. 
+    This value will be stored in a variable.
+    :rtype: bool
+    """
+
+
 class PlayerSprite():
 
     def __init__(self, pos=(0,0), 
