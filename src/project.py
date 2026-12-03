@@ -1,14 +1,6 @@
-import os
 import sys
-import glob
 import pygame
 import gif_pygame
-from PIL import Image
-
-# The code I implemented also does not give me what I want.
-# There is a installable library out there called gif-pygame.
-# This allows me to load animated image files.
-# I'll give it a try and see what happens.
 
 
 WIDTH = 640
@@ -32,14 +24,16 @@ def main():
                sys.exit()
 
             keys = pygame.key.get_pressed()
-            # Based on the pressed keys, character becomes animated
-            # TODO: Implement character animation function
 
             if keys[pygame.K_LEFT]:
                 city_bg.move(pygame.Vector2(-1, 0))
+                player = PlayerSprite((WIDTH//3, HEIGHT//2), 
+                        sprite_path="graphics/player/playerLeft.gif")
             
             elif keys[pygame.K_RIGHT]:
                 city_bg.move(pygame.Vector2(1, 0))
+                player = PlayerSprite((WIDTH//3, HEIGHT//2), 
+                        sprite_path="graphics/player/playerRight.gif")
         
         city_bg.draw(screen)
         player.draw(screen)
