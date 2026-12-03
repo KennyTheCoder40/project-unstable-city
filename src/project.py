@@ -1,6 +1,6 @@
+import os
 import sys
-
-
+from itertools import cycle
 import pygame
 
 
