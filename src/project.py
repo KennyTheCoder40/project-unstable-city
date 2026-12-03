@@ -24,16 +24,17 @@ def main():
                sys.exit()
 
             keys = pygame.key.get_pressed()
+            pygame.key.set_repeat(10, 80)
 
             if keys[pygame.K_LEFT]:
                 city_bg.move(pygame.Vector2(-1, 0))
-                player = PlayerSprite((WIDTH//3, HEIGHT//2), 
-                        sprite_path="graphics/player/playerLeft.gif")
+                #player = PlayerSprite((WIDTH//3, HEIGHT//2), 
+                        #sprite_path="graphics/player/playerLeft.gif")
             
             elif keys[pygame.K_RIGHT]:
                 city_bg.move(pygame.Vector2(1, 0))
-                player = PlayerSprite((WIDTH//3, HEIGHT//2), 
-                        sprite_path="graphics/player/playerRight.gif")
+                #player = PlayerSprite((WIDTH//3, HEIGHT//2), 
+                        #sprite_path="graphics/player/playerRight.gif")
         
         city_bg.draw(screen)
         player.draw(screen)
