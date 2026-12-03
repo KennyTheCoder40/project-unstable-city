@@ -55,6 +55,21 @@ def animate_player(folder_path):
     This value will be stored in a variable.
     :rtype: bool
     """
+    status = False
+    #keys = pygame.key.get_pressed()
+    frame_list = os.listdir(folder_path)
+    frame_list.sort()
+    walk_loop = cycle(frame_list)
+
+    if pygame.KEYDOWN: 
+        status = True
+
+    while status:
+        for frame in walk_loop:
+            if pygame.KEYUP:
+                status = False
+                break
+        return frame
 
 
 class PlayerSprite():
