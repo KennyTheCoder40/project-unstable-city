@@ -17,9 +17,16 @@ def main():
    clock = pygame.time.Clock()
    screen = pygame.display.set_mode((WIDTH, HEIGHT))
    pygame.display.set_caption("Unstable City")
-
+   
+   try:
+       make_gif("Idle", 40)
+   except FileExistsError:
+       pass
+       
+   
    city_bg = CityBackground()
-   player = PlayerSprite((WIDTH//3, HEIGHT//2))
+   player = PlayerSprite((WIDTH//3, HEIGHT//2), 
+                         sprite_path="graphics/player/playerIdle.gif")
 
    while True:
         for event in pygame.event.get():
@@ -73,7 +80,7 @@ def make_gif(folder_path, TPF):
 class PlayerSprite():
 
     def __init__(self, pos=(0,0), 
-                 sprite_path="graphics/player/playerIdle.png"):
+                 sprite_path="graphics/player/playerIdle.gif"):
         self.pos = pygame.Vector2(pos)
         self.image = pygame.image.load(sprite_path).convert_alpha()
 
