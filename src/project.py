@@ -4,8 +4,10 @@ import glob
 import pygame
 from PIL import Image
 
-# My original thought process does not seem to be working. 
-# Let's see what happens when I try to upload GIF files.
+# The code I implemented also does not give me what I want.
+# There is a installable library out there called gif-pygame.
+# This allows me to load animated image files.
+# I'll give it a try and see what happens.
 
 
 WIDTH = 640
