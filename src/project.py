@@ -14,10 +14,10 @@ HEIGHT = 480
 def main():
    pygame.init()
    clock = pygame.time.Clock()
-   screen = pygame.display.set_mode((WIDTH, HEIGHT), pygame.RESIZABLE)
+   screen = pygame.display.set_mode((WIDTH, HEIGHT))
    pygame.display.set_caption("Unstable City")
 
-   city_bg = CityBackground(sprite_path="graphics/cityBackground.png")
+   city_bg = CityBackground()
    player = PlayerSprite((WIDTH//3, HEIGHT//2), 
                          sprite_path="graphics/player/playerIdle.gif")
 
@@ -30,7 +30,15 @@ def main():
             keys = pygame.key.get_pressed()
             pygame.key.set_repeat(10, 80)
 
-            if keys[pygame.K_LEFT]:
+            if keys[pygame.K_LSHIFT]:
+                city_bg = CityBackground(
+                    sprite_path="graphics/ruinedCity.png")
+
+            elif keys[pygame.K_RSHIFT]:
+                city_bg = CityBackground(
+                    sprite_path="graphics/cityBackground.png")
+            
+            elif keys[pygame.K_LEFT]:
                 city_bg.move(pygame.Vector2(-1, 0))
                 #player = PlayerSprite((WIDTH//3, HEIGHT//2), 
                         #sprite_path="graphics/player/playerLeft.gif")
