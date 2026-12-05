@@ -4,7 +4,12 @@ import gif_pygame
 
 # The background now moves like I want it to, but it still cuts out at ends.
 # Tomorrow, I will see if I can get the background to pass smoothly.
-# Additionally, I want to know a way to flip between images when player walks.
+
+# I'm taking a look at code for pygame.time.get_ticks.
+# It lets me alternate between two images based on a list.
+# The animation looks good. The question is: 
+#   Do I implement it within the class or with a custom function?
+# I'll try with the class first.
 
 
 WIDTH = 640
