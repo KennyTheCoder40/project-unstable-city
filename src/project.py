@@ -7,17 +7,17 @@ import gif_pygame
 # Additionally, I want to know a way to flip between images when player walks.
 
 
-WIDTH = 1920
-HEIGHT = 1080
+WIDTH = 640
+HEIGHT = 480
 
 
 def main():
    pygame.init()
    clock = pygame.time.Clock()
-   screen = pygame.display.set_mode((WIDTH, HEIGHT))
+   screen = pygame.display.set_mode((WIDTH, HEIGHT), pygame.RESIZABLE)
    pygame.display.set_caption("Unstable City")
 
-   city_bg = CityBackground()
+   city_bg = CityBackground(sprite_path="graphics/cityBackground.png")
    player = PlayerSprite((WIDTH//3, HEIGHT//2), 
                          sprite_path="graphics/player/playerIdle.gif")
 
