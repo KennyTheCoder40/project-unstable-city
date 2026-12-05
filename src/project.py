@@ -9,7 +9,6 @@ import gif_pygame
 # It lets me alternate between two images based on a list.
 # The animation looks good. The question is: 
 #   Do I implement it within the class or with a custom function?
-# I'll try with the class first.
 
 
 WIDTH = 640
@@ -23,9 +22,8 @@ def main():
    pygame.display.set_caption("Unstable City")
 
    city_bg = CityBackground()
-   player = PlayerSprite((WIDTH//3, HEIGHT//2), 
-                         sprite_path="graphics/player/playerIdle.gif")
-
+   player = PlayerSprite((WIDTH//3, HEIGHT//2))
+  
    while True:
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
@@ -34,7 +32,7 @@ def main():
 
             keys = pygame.key.get_pressed()
             pygame.key.set_repeat(10, 80)
-
+            
             if keys[pygame.K_LSHIFT]:
                 city_bg = CityBackground(
                     sprite_path="graphics/ruinedCity.png")
@@ -42,32 +40,38 @@ def main():
             elif keys[pygame.K_RSHIFT]:
                 city_bg = CityBackground(
                     sprite_path="graphics/cityBackground.png")
-            
-            elif keys[pygame.K_LEFT]:
+
+            if keys[pygame.K_LEFT]:
                 city_bg.move(pygame.Vector2(-1, 0))
-                #player = PlayerSprite((WIDTH//3, HEIGHT//2), 
-                        #sprite_path="graphics/player/playerLeft.gif")
-            
+                
             elif keys[pygame.K_RIGHT]:
                 city_bg.move(pygame.Vector2(1, 0))
-                #player = PlayerSprite((WIDTH//3, HEIGHT//2), 
-                        #sprite_path="graphics/player/playerRight.gif")
         
-        city_bg.draw(screen)
-        player.draw(screen)
+        city_bg.draw(screen) 
+        player.drawGif(screen)
         pygame.display.flip()
         clock.tick(60)
 
 
 class PlayerSprite():
-
-    def __init__(self, pos=(0,0), 
-                 sprite_path="graphics/player/playerIdle.gif"):
+    def __init__(self, pos=(0,0),
+                 idle_path="graphics/player/playerIdle.gif"):
+        img1_path = "graphics/player/frames/playerLeft_00.png"
+        img2_path = "graphics/player/frames/playerLeft_00.png"
+        img3_path = "graphics/player/frames/playerLeft_00.png"
+        img4_path = "graphics/player/frames/playerLeft_00.png"
+        
         self.pos = pygame.Vector2(pos)
-        self.image = gif_pygame.load(sprite_path)
+        self.idle = gif_pygame.load(idle_path)
+        self.left = [pygame.image.load(img1_path).convert_alpha(),
+                     pygame.image.load(img2_path).convert_alpha()]
+        self.right = [pygame.image.load(img3_path).convert_alpha(),
+                      pygame.image.load(img4_path).convert_alpha()]
+        self.current_frame = 0
+        self.animation_speed = 150
 
-    def draw(self, screen):
-        screen.blit(self.image.blit_ready(), self.pos)
+    def drawGif(self, screen):
+        screen.blit(self.idle.blit_ready(), self.pos)
 
 
 class CityBackground():
