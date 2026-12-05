@@ -7,8 +7,8 @@ import gif_pygame
 # Additionally, I want to know a way to flip between images when player walks.
 
 
-WIDTH = 640
-HEIGHT = 480
+WIDTH = 1920
+HEIGHT = 1080
 
 
 def main():
