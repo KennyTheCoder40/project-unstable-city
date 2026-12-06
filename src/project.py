@@ -50,7 +50,7 @@ def main():
         clock.tick(60)
 
 
-class PlayerSprite(pygame.sprite.Sprite):
+class PlayerSprite():
     def __init__(self, pos=(0,0),
                  idle_path="graphics/player/playerIdle.gif"):
         left_paths = ["graphics/player/frames/playerLeft_00.png",
@@ -77,11 +77,11 @@ class PlayerSprite(pygame.sprite.Sprite):
         
         if keys[pygame.K_LEFT]:
             self.animate(self.left)
-            screen.blit(self.current_frame, self.pos)
+            screen.blit(self.right[int(self.current_frame)], self.pos)
         
         elif keys[pygame.K_RIGHT]:
             self.animate(self.right)
-            screen.blit(self.current_frame, self.pos)
+            screen.blit(self.left[int(self.current_frame)], self.pos)
 
         else:
             screen.blit(self.idle.blit_ready(), self.pos)
