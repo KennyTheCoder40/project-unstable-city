@@ -25,7 +25,6 @@ def main():
                sys.exit()
 
         keys = pygame.key.get_pressed()
-        pygame.key.set_repeat(10, 80)
             
         if keys[pygame.K_LSHIFT]:
             city_bg = CityBackground(
@@ -38,14 +37,12 @@ def main():
         elif keys[pygame.K_LEFT]:
             city_bg.move(pygame.Vector2(-1, 0))
             if city_bg.pos.x < min_x:
-                city_bg.pos.x = min_x
-            player.direction(screen)   
+                city_bg.pos.x = min_x 
         
         elif keys[pygame.K_RIGHT]:
             city_bg.move(pygame.Vector2(1, 0))
             if city_bg.pos.x > 0:
                 city_bg.pos.x = 0
-            player.direction(screen)
         
         city_bg.draw(screen) 
         player.draw(screen)
@@ -75,17 +72,19 @@ class PlayerSprite(pygame.sprite.Sprite):
         if self.current_frame >= len(dir):
             self.current_frame = 0
 
-    def direction(self, screen):
+    def draw(self, screen):
         keys = pygame.key.get_pressed()
         
         if keys[pygame.K_LEFT]:
-           self.animate(self.left)
+            self.animate(self.left)
+            screen.blit(self.current_frame, self.pos)
         
         elif keys[pygame.K_RIGHT]:
             self.animate(self.right)
+            screen.blit(self.current_frame, self.pos)
 
-    def draw(self, screen):
-        screen.blit(self.idle.blit_ready(), self.pos)
+        else:
+            screen.blit(self.idle.blit_ready(), self.pos)
 
 
 class CityBackground():
