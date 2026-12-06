@@ -11,8 +11,8 @@ import gif_pygame
 #   Do I implement it within the class or with a custom function?
 
 
-WIDTH = 640
-HEIGHT = 480
+WIDTH = 800
+HEIGHT = 600
 
 
 def main():
