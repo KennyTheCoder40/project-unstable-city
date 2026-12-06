@@ -22,7 +22,7 @@ def main():
    pygame.display.set_caption("Unstable City")
 
    city_bg = CityBackground()
-   player = PlayerSprite((WIDTH//3, HEIGHT//2))
+   player = PlayerSprite((WIDTH//3, HEIGHT/1.75))
   
    while True:
         for event in pygame.event.get():
