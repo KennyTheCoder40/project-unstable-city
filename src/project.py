@@ -1,6 +1,5 @@
 import sys
 import pygame
-import gif_pygame
 
 
 WIDTH = 800
@@ -51,21 +50,23 @@ def main():
 
 
 class PlayerSprite():
-    def __init__(self, pos=(0,0),
-                 idle_path="graphics/player/playerIdle.gif"):
-        left_paths = ["graphics/player/frames/playerLeft_00.png",
-                           "graphics/player/frames/playerLeft_01.png"]
-        right_paths = ["graphics/player/frames/playerRight_00.png",
-                            "graphics/player/frames/playerRight_01.png"]
+    def __init__(self, pos=(0,0)):
+        idle_paths = ["graphics/player/playerIdle_00.png", 
+                      "graphics/player/playerIdle_01.png"]
+        left_paths = ["graphics/player/walkFrames/playerLeft_00.png",
+                        "graphics/player/walkFrames/playerLeft_01.png"]
+        right_paths = ["graphics/player/walkFrames/playerRight_00.png",
+                        "graphics/player/walkFrames/playerRight_01.png"]
         
         self.pos = pygame.Vector2(pos)
-        self.idle = gif_pygame.load(idle_path)
+        self.idle = [pygame.image.load(i_img).convert_alpha()
+                     for i_img in idle_paths]
         self.left = [pygame.image.load(l_img).convert_alpha() 
                      for l_img in left_paths]
         self.right = [pygame.image.load(r_img).convert_alpha()
                       for r_img in right_paths]
         self.current_frame = 0
-        self.animation_speed = 0.15
+        self.animation_speed = 0.08
 
     def animate(self, dir):
         self.current_frame += self.animation_speed
@@ -84,7 +85,8 @@ class PlayerSprite():
             screen.blit(self.left[int(self.current_frame)], self.pos)
 
         else:
-            screen.blit(self.idle.blit_ready(), self.pos)
+            self.animate(self.idle)
+            screen.blit(self.idle[int(self.current_frame)], self.pos)
 
 
 class CityBackground():
