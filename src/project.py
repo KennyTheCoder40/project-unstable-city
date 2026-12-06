@@ -2,11 +2,6 @@ import sys
 import pygame
 import gif_pygame
 
-# I'm taking a look at code for pygame.time.get_ticks.
-# It lets me alternate between two images based on a list.
-# The animation looks good. The question is: 
-# Do I implement it within the class or with a custom function?
-
 
 WIDTH = 800
 HEIGHT = 600
@@ -29,33 +24,31 @@ def main():
                pygame.quit()
                sys.exit()
 
-            keys = pygame.key.get_pressed()
-            pygame.key.set_repeat(10, 80)
+        keys = pygame.key.get_pressed()
+        pygame.key.set_repeat(10, 80)
             
-            if keys[pygame.K_LSHIFT]:
-                city_bg = CityBackground(
-                    sprite_path="graphics/ruinedCity.png")
+        if keys[pygame.K_LSHIFT]:
+            city_bg = CityBackground(
+                sprite_path="graphics/ruinedCity.png")
             
-            elif keys[pygame.K_RSHIFT]:
-                city_bg = CityBackground(
-                    sprite_path="graphics/cityBackground.png")
+        elif keys[pygame.K_RSHIFT]:
+            city_bg = CityBackground(
+                sprite_path="graphics/cityBackground.png")
             
-            elif keys[pygame.K_LEFT]:
-                city_bg.move(pygame.Vector2(-1, 0))
-                if city_bg.pos.x < min_x:
-                    city_bg.pos.x = min_x
-                
-                player.direction()   
-            
-            elif keys[pygame.K_RIGHT]:
-                city_bg.move(pygame.Vector2(1, 0))
-                if city_bg.pos.x > 0:
-                    city_bg.pos.x = 0
-                
-                player.direction()
+        elif keys[pygame.K_LEFT]:
+            city_bg.move(pygame.Vector2(-1, 0))
+            if city_bg.pos.x < min_x:
+                city_bg.pos.x = min_x
+            player.direction(screen)   
+        
+        elif keys[pygame.K_RIGHT]:
+            city_bg.move(pygame.Vector2(1, 0))
+            if city_bg.pos.x > 0:
+                city_bg.pos.x = 0
+            player.direction(screen)
         
         city_bg.draw(screen) 
-        player.drawGif(screen)
+        player.draw(screen)
         pygame.display.flip()
         clock.tick(60)
 
@@ -63,35 +56,35 @@ def main():
 class PlayerSprite(pygame.sprite.Sprite):
     def __init__(self, pos=(0,0),
                  idle_path="graphics/player/playerIdle.gif"):
-        img1_path = "graphics/player/frames/playerLeft_00.png"
-        img2_path = "graphics/player/frames/playerLeft_01.png"
-        img3_path = "graphics/player/frames/playerRight_00.png"
-        img4_path = "graphics/player/frames/playerRight_01.png"
+        left_paths = ["graphics/player/frames/playerLeft_00.png",
+                           "graphics/player/frames/playerLeft_01.png"]
+        right_paths = ["graphics/player/frames/playerRight_00.png",
+                            "graphics/player/frames/playerRight_01.png"]
         
         self.pos = pygame.Vector2(pos)
         self.idle = gif_pygame.load(idle_path)
-        self.left = [pygame.image.load(img1_path).convert_alpha(),
-                     pygame.image.load(img2_path).convert_alpha()]
-        self.right = [pygame.image.load(img3_path).convert_alpha(),
-                      pygame.image.load(img4_path).convert_alpha()]
+        self.left = [pygame.image.load(l_img).convert_alpha() 
+                     for l_img in left_paths]
+        self.right = [pygame.image.load(r_img).convert_alpha()
+                      for r_img in right_paths]
         self.current_frame = 0
-        self.animation_speed = 15
+        self.animation_speed = 0.15
 
     def animate(self, dir):
         self.current_frame += self.animation_speed
         if self.current_frame >= len(dir):
             self.current_frame = 0
 
-    def direction(self):
+    def direction(self, screen):
         keys = pygame.key.get_pressed()
         
         if keys[pygame.K_LEFT]:
-            self.animate(self.left)
+           self.animate(self.left)
         
         elif keys[pygame.K_RIGHT]:
             self.animate(self.right)
 
-    def drawGif(self, screen):
+    def draw(self, screen):
         screen.blit(self.idle.blit_ready(), self.pos)
 
 
