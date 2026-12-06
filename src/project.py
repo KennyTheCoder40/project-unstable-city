@@ -2,13 +2,10 @@ import sys
 import pygame
 import gif_pygame
 
-# The background now moves like I want it to, but it still cuts out at ends.
-# Tomorrow, I will see if I can get the background to pass smoothly.
-
 # I'm taking a look at code for pygame.time.get_ticks.
 # It lets me alternate between two images based on a list.
 # The animation looks good. The question is: 
-#   Do I implement it within the class or with a custom function?
+# Do I implement it within the class or with a custom function?
 
 
 WIDTH = 800
@@ -22,6 +19,8 @@ def main():
    pygame.display.set_caption("Unstable City")
 
    city_bg = CityBackground()
+   bg_width = city_bg.image.get_width()
+   min_x = WIDTH - bg_width
    player = PlayerSprite((WIDTH//3, HEIGHT/1.75))
   
    while True:
@@ -43,10 +42,16 @@ def main():
             
             elif keys[pygame.K_LEFT]:
                 city_bg.move(pygame.Vector2(-1, 0))
+                if city_bg.pos.x < min_x:
+                    city_bg.pos.x = min_x
+                
                 player.direction()   
             
             elif keys[pygame.K_RIGHT]:
                 city_bg.move(pygame.Vector2(1, 0))
+                if city_bg.pos.x > 0:
+                    city_bg.pos.x = 0
+                
                 player.direction()
         
         city_bg.draw(screen) 
