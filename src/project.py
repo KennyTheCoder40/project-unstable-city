@@ -2,12 +2,12 @@ import sys
 import pygame
 
 
-WIDTH = 800
-HEIGHT = 600
-
-
 def main():
    pygame.init()
+
+   WIDTH = 800
+   HEIGHT = 600
+   
    clock = pygame.time.Clock()
    screen = pygame.display.set_mode((WIDTH, HEIGHT))
    pygame.display.set_caption("Unstable City")
